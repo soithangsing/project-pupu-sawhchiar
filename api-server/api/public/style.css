@@ -1,0 +1,1007 @@
+:root {
+--primary: #da2f04; 
+--secondary: #33670a; 
+--background: #fffafa; 
+--border: #d4a762; 
+--heading-font: 'Cormorant Garamond', serif;
+--body-font: 'Nunito Sans', sans-serif;
+--hero-font: 'Playfair Display Italic', serif;
+}
+
+/* Base Styles */
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: var(--body-font);
+background-color: var(--background);
+color: #333; /* Darker text for readability */
+}
+
+ul,
+ol {
+list-style: none;
+}
+
+a {
+text-decoration: none;
+color: inherit;
+}
+
+button,
+input,
+textarea {
+border: none;
+outline: none;
+}
+
+/* Navigation */
+nav {
+width: 100%;
+display: grid;
+border-bottom: 1px solid var(--border);
+grid-template-areas: ". logo logo logo cart";
+padding: 10px 0;
+background-color: #fcf8e8;
+}
+
+.logo {
+height: 120px; 
+width: 100%;
+content: url("/public/pupu-sawhchiar-logo-1.svg"); 
+background-size: auto 100px;
+background-position: left center;
+background-repeat: no-repeat;
+padding-bottom: 10px;
+padding-top: 10px;
+box-sizing: border-box;
+}
+
+nav .logo {
+width: inherit;
+grid-area: logo;
+}
+
+nav > a {
+grid-area: logo;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.nav-cart {
+grid-area: cart;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 30px; /* Adjusted cart icon size */
+color: var(--primary);
+}
+
+.nav-cart-number {
+background-color: var(--secondary);
+color: white;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+top: -10px; 
+left: -10px; 
+width: 25px;
+height: 25px;
+font-size: 14px;
+border-radius: 50%;
+}
+
+/* Fonts */
+@font-face {
+font-family: 'Cormorant Garamond';
+src: url("/public/CormorantGaramond.ttf");
+font-weight: normal;
+}
+
+@font-face {
+font-family: 'Nunito Sans';
+src: url("/public/NunitoSans.ttf"); 
+font-weight: normal;
+}
+
+@font-face {
+font-family: 'Beau Rivage';
+src: url("/public/BeauRivage.ttf"); 
+font-weight: normal;
+}
+
+@font-face {
+font-family: 'Playfair Display Italic';
+src: url("/public/PlayfairDisplay-Italic.ttf"); 
+font-weight: normal;
+}
+
+h1, h2, h3, h4, h5, h6 {
+font-family: var(--heading-font);
+color: #8B0000; /* Deep red for headings */
+font-weight: normal;
+}
+
+h2 {
+font-size: 38px; 
+line-height: auto;
+text-align: center;
+margin: 30px 0; 
+}
+
+h2::after {
+content: none; /* Removed entirely */
+}
+
+/* Order Form */
+.order {
+width: 100%;
+}
+
+form div {
+margin: 10px 0;
+text-align: center;
+}
+
+form > div {
+padding: 15px;
+width: 100%;
+}
+
+form > div:first-child {
+border-right: 1px solid var(--border);
+}
+
+form > div > div > label {
+display: block;
+font-size: 18px;
+color: var(--secondary);
+margin-bottom: 10px;
+}
+
+form select {
+display: block;
+font-size: 16px;
+padding: 8px;
+margin-bottom: 25px;
+width: 100%;
+border: 1px solid var(--border);
+border-radius: 3px;
+background-color: #fff;
+}
+
+form input[type="radio"] {
+display: none;
+}
+
+form input + label {
+height: 70px;
+width: 70px;
+border: 2px solid var(--border); 
+background-color: #f9f9f9;
+color: #999;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+border-radius: 5px;
+cursor: pointer;
+margin: 0 10px 10px 10px;
+transition: all 0.2s ease;
+}
+
+form input:checked + label {
+color: #333;
+background-color: #fff;
+border-color: var(--primary); /* Highlight with primary color */
+box-shadow: 0 0 8px rgba(218, 47, 4, 0.3);
+}
+
+/* Sawhchiar Display */
+.sawhchiar {
+line-height: 1.6;
+}
+
+.sawhchiar img {
+max-width: 180px; /* Slightly smaller images */
+border: 1px solid var(--border);
+border-radius: 5px;
+box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.sawhchiar h1 {
+font-family: var(--heading-font);
+font-weight: normal;
+color: #8B0000;
+font-size: 28px; /* Adjusted size */
+margin-top: 15px;
+}
+
+.sawhchiar p {
+margin-bottom: 8px;
+font-family: var(--body-font);
+}
+
+.order form {
+display: flex;
+justify-content: space-between;
+}
+
+/* Buttons and Links */
+button,
+.index li a {
+border: 2px solid var(--primary);
+background-color: transparent;
+color: var(--primary);
+font-family: var(--heading-font);
+font-size: 22px;
+padding: 8px 20px;
+border-radius: 5px;
+display: inline-block;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+button:hover,
+.index li a:hover {
+background-color: var(--primary);
+color: white;
+box-shadow: 0 4px 8px rgba(218, 47, 4, 0.3);
+}
+
+button:disabled {
+opacity: 0.6;
+background-color: #ccc;
+border-color: #ccc;
+color: #666;
+cursor: not-allowed;
+box-shadow: none;
+}
+
+.order-sawhchiar {
+width: 100%;
+}
+
+.sawhchiar {
+justify-content: center;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+/* Sawhchiar of the Day */
+.sawhchiar-of-the-day {
+border-top: 1px dashed var(--border);
+margin-top: 60px;
+width: 100%;
+margin-bottom: 60px;
+padding-top: 30px;
+}
+
+.sawhchiar-of-the-day > div {
+display: flex;
+align-items: center;
+justify-content: center;
+flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.sawhchiar-of-the-day > h2 {
+text-align: center;
+color: #8B0000;
+font-size: 42px; /* Emphasized */
+}
+
+.sawhchiar-of-the-day-image {
+max-width: 220px; 
+border-radius: 5px;
+border: 1px solid var(--border);
+box-shadow: 3px 3px 7px rgba(0,0,0,0.15);
+margin: 15px; 
+}
+
+.sawhchiar-of-the-day-info {
+margin-right: 30px;
+line-height: 1.8; /* Adjusted line height */
+text-align: center;
+max-width: 400px;
+margin: 15px;
+}
+
+.sawhchiar-of-the-day-info h3 {
+font-family: var(--heading-font);
+font-size: 30px;
+color: var(--secondary);
+margin-bottom: 10px;
+}
+
+/* Order Page Layout */
+.order-page {
+max-width: 1200px;
+margin: 40px auto; 
+display: grid;
+grid-template-columns: 2fr 1fr;
+gap: 40px; 
+padding: 0 20px; 
+}
+
+.cart {
+border-left: 1px solid var(--border);
+line-height: 1.6;
+text-align: center;
+padding: 20px;
+background-color: #fcfcfc;
+border-radius: 8px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.cart h3 {
+font-family: var(--heading-font);
+color: #8B0000;
+font-size: 28px;
+margin-bottom: 20px;
+}
+
+.cart p {
+margin: 12px 0;
+font-family: var(--body-font);
+}
+
+/* Index Page */
+.index h1 {
+color: var(--primary);
+font-family: var(--heading-font);
+font-weight: normal;
+font-size: 60px; 
+text-align: center;
+margin-bottom: 40px;
+
+color: #ffefd5; /* Lighter color for readability on dark background */
+text-shadow: 2px 2px 4px rgba(0,0,0,0.7); /* Text shadow for better contrast */
+}
+
+.index {
+/* display: grid; */
+/* grid-template-columns: 1fr; */
+display: flex;
+flex-direction: column;
+gap: 50px; 
+max-width: 900px; 
+margin: 100px auto;
+align-items: center;
+justify-content: center;
+padding: 0 20px;
+
+  position: relative; /* Needed for positioning pseudo-elements and children */
+  /* Existing styles retained */
+  /* New background image styling */
+  background-image: url('/public/bg-image.jpg'); /* Replace with your actual image path */
+  background-size: cover; /* Cover the entire container */
+  background-position: center center; /* Center the image */
+  background-repeat: no-repeat; /* Do not repeat */
+  min-height: 700px; /* Ensure enough height to see the background */
+  border-radius: 10px; /* Slightly rounded corners for the hero section */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* Soft shadow for depth */
+  overflow: hidden; /* Hide overflow from border-radius */
+}
+
+.index::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+  z-index: 1; /* Place above background image but below content */
+}
+
+.index > div,
+.index > ul {
+  position: relative; /* Bring content above the overlay */
+  z-index: 2;
+}
+
+.index-brand {
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+
+.index-brand p {
+font-family: var(--hero-font); 
+/* color: #5a2e12;  */
+font-weight: bold;
+font-size: 45px; 
+/* text-transform: uppercase; */
+max-width: 350px;
+line-height: 1.2;
+text-align: center;
+margin-bottom: 20px;
+
+color: #fce8d5; /* Lighter color for readability */
+text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+.index ul {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+background-color: #fefefe;
+border-radius: 10px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+background-color: rgba(255, 255, 255, 0.85);
+width: fit-content;
+}
+
+.index li,
+.index li a {
+width: 100%;
+max-width: 280px; /* Wider buttons */
+text-align: center;
+color: var(--primary);
+}
+
+.index li a {
+margin-bottom: 15px;
+padding: 10px 25px;
+}
+
+
+.past-orders {
+min-height: 600px; 
+max-width: 1000px;
+width: 90%;
+margin: 50px auto;
+padding: 20px 0;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 30px 0;
+font-size: 1em; 
+font-family: var(--body-font);
+min-width: 300px;
+border: 1px solid var(--border);
+box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+thead tr {
+background-color: #a0522d;
+color: #ffffff;
+text-align: center;
+}
+
+th,
+td {
+padding: 15px 18px; /* Increased padding */
+text-align: center;
+border: 1px solid #e0e0e0;
+}
+
+tbody tr {
+border-bottom: 1px solid #f0f0f0;
+}
+
+tbody tr:nth-of-type(even) {
+background-color: #fdfafa; /* Very light background for even rows */
+}
+
+tbody tr:last-of-type {
+border-bottom: 2px solid #a0522d;
+}
+
+.pages {
+display: flex;
+align-items: center;
+justify-content: space-evenly;
+margin-top: 30px;
+}
+
+.pages > div {
+font-family: var(--heading-font);
+color: var(--primary);
+font-size: 22px;
+}
+
+td img {
+width: 60px; /* Larger image in table */
+height: 60px;
+object-fit: cover;
+border-radius: 3px;
+}
+
+
+#modal {
+background-color: rgba(0, 0, 0, 0.7); 
+position: fixed;
+left: 0;
+right: 0;
+bottom: 0;
+top: 0;
+z-index: 100; 
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+#modal:empty {
+display: none;
+}
+
+#modal > div {
+padding: 30px; 
+text-align: center;
+border-radius: 10px; 
+background: var(--background);
+box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+max-width: 90%;
+}
+
+/* Error Boundary */
+.error-boundary {
+min-height: 400px;
+text-align: center;
+padding: 50px;
+}
+
+.error-boundary h2 {
+color: #D32F2F; /* Error red */
+margin-bottom: 20px;
+}
+
+.error-boundary p {
+font-size: 18px;
+margin-bottom: 30px;
+}
+
+.error-boundary a {
+color: var(--primary);
+text-decoration: underline;
+font-family: var(--body-font);
+font-size: 18px;
+}
+
+
+.contact form {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-items: center;
+max-width: 600px;
+margin: 50px auto;
+padding: 30px;
+background-color: #fefefe;
+border-radius: 10px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.contact input,
+.contact textarea {
+width: 100%; 
+max-width: 450px;
+padding: 12px; 
+border: 1px solid #dcdcdc; 
+border-radius: 5px;
+margin-bottom: 20px;
+margin-top: 10px;
+font-family: var(--body-font);
+font-size: 16px;
+}
+
+.contact textarea {
+min-height: 180px; /* Slightly reduced height */
+resize: vertical;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+border-color: var(--primary);
+box-shadow: 0 0 5px rgba(218, 47, 4, 0.2);
+}
+
+.contact input:disabled {
+background-color: #eee;
+cursor: not-allowed;
+}
+
+.contact h3 {
+font-family: var(--heading-font);
+color: #8B0000;
+text-align: center;
+margin: 30px 0;
+font-weight: normal;
+font-size: 35px;
+}
+
+/* Responsive Layouts */
+
+/* iPhone 16 Screen (approx. 390px - 430px width) */
+@media (max-width: 430px) {
+nav {
+grid-template-areas: "logo logo logo cart";
+padding: 8px 0;
+}
+
+.logo {
+height: 90px;
+background-size: auto 80px;
+}
+
+.nav-cart {
+font-size: 24px;
+}
+
+.nav-cart-number {
+top: -8px;
+left: -8px;
+width: 20px;
+height: 20px;
+font-size: 12px;
+}
+
+h2 {
+font-size: 30px;
+margin: 20px 0;
+}
+
+.order form {
+flex-direction: column;
+}
+
+form > div {
+padding: 10px;
+}
+
+form > div:first-child {
+border-right: none;
+border-bottom: 1px solid var(--border); /* Add bottom border for separation */
+}
+
+form input + label {
+height: 60px;
+width: 60px;
+margin: 0 8px 8px 8px;
+font-size: 14px;
+}
+
+.sawhchiar img {
+max-width: 150px;
+}
+
+.sawhchiar h1 {
+font-size: 22px;
+}
+
+button,
+.index li a {
+font-size: 18px;
+padding: 6px 15px;
+max-width: 200px;
+}
+
+.sawhchiar-of-the-day > h2 {
+font-size: 32px;
+}
+
+.sawhchiar-of-the-day > div {
+flex-direction: column;
+}
+
+.sawhchiar-of-the-day-image {
+max-width: 180px;
+margin: 10px 0;
+}
+
+.sawhchiar-of-the-day-info {
+margin-right: 0;
+margin: 10px 0;
+}
+
+.order-page {
+grid-template-columns: 1fr; /* Single column layout */
+gap: 30px;
+margin: 20px auto;
+padding: 0 15px;
+}
+
+.cart {
+border-left: none;
+border-top: 1px solid var(--border); /* Add top border for separation */
+padding: 15px;
+}
+
+.index h1 {
+    font-size: 40px; /* Smaller for mobile */
+    margin-bottom: 20px;
+}
+
+.index {
+grid-template-columns: 1fr; /* Single column */
+gap: 30px;
+margin: 80px auto;
+padding: 0 15px;
+min-height: 500px;
+}
+
+.index-brand p {
+font-size: 35px;
+max-width: 280px;
+margin-bottom: 15px;
+}
+
+.index ul {
+padding: 15px;
+}
+
+.index li a {
+max-width: 240px;
+margin-bottom: 10px;
+}
+
+table {
+font-size: 0.8em;
+min-width: unset;
+}
+
+th,
+td {
+padding: 10px 12px;
+}
+
+td img {
+width: 40px;
+height: 40px;
+}
+
+.contact input,
+.contact textarea {
+max-width: 100%;
+padding: 10px;
+}
+
+.contact h3 {
+font-size: 28px;
+margin: 20px 0;
+}
+}
+
+/* 7" Tablet (approx. 600px - 768px width) */
+@media (min-width: 431px) and (max-width: 768px) {
+nav {
+padding: 10px 0;
+}
+
+.logo {
+height: 100px;
+background-size: auto 90px;
+}
+
+.nav-cart {
+font-size: 28px;
+}
+
+h2 {
+font-size: 34px;
+margin: 25px 0;
+}
+
+form > div {
+padding: 12px;
+}
+
+form input + label {
+height: 65px;
+width: 65px;
+margin: 0 12px 10px 12px;
+}
+
+.sawhchiar img {
+max-width: 160px;
+}
+
+.sawhchiar h1 {
+font-size: 24px;
+}
+
+button,
+.index li a {
+font-size: 20px;
+padding: 7px 18px;
+max-width: 220px;
+}
+
+.sawhchiar-of-the-day > h2 {
+font-size: 36px;
+}
+
+.sawhchiar-of-the-day > div {
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.sawhchiar-of-the-day-image {
+max-width: 200px;
+margin: 12px;
+}
+
+.sawhchiar-of-the-day-info {
+margin: 12px;
+max-width: 350px;
+}
+
+.order-page {
+grid-template-columns: 1fr;
+gap: 40px;
+margin: 30px auto;
+padding: 0 25px;
+}
+
+.cart {
+border-left: none;
+border-top: 1px solid var(--border);
+padding: 20px;
+}
+
+.index h1 {
+    font-size: 48px;
+    margin-bottom: 30px;
+}
+
+.index {
+grid-template-columns: 1fr;
+gap: 40px;
+margin: 90px auto;
+padding: 0 25px;
+min-height: 600px;
+}
+
+.index-brand p {
+font-size: 38px;
+max-width: 300px;
+margin-bottom: 20px;
+}
+
+.index ul {
+padding: 20px;
+}
+
+.index li a {
+max-width: 260px;
+margin-bottom: 12px;
+}
+
+table {
+font-size: 0.9em;
+}
+
+th,
+td {
+padding: 12px 15px;
+}
+
+td img {
+width: 50px;
+height: 50px;
+}
+
+.contact input,
+.contact textarea {
+max-width: 400px;
+padding: 10px;
+}
+
+.contact h3 {
+font-size: 32px;
+margin: 25px 0;
+}
+}
+
+/* 10" Tablet (approx. 769px - 1024px width) */
+@media (min-width: 769px) and (max-width: 1024px) {
+nav {
+padding: 12px 0;
+}
+
+.logo {
+height: 110px;
+background-size: auto 100px;
+}
+
+.nav-cart {
+font-size: 30px;
+}
+
+h2 {
+font-size: 36px;
+margin: 28px 0;
+}
+
+form input + label {
+height: 70px;
+width: 70px;
+margin: 0 15px 10px 15px;
+}
+
+.sawhchiar img {
+max-width: 180px;
+}
+
+.sawhchiar h1 {
+font-size: 26px;
+}
+
+button,
+.index li a {
+font-size: 20px;
+padding: 8px 20px;
+max-width: 250px;
+}
+
+.sawhchiar-of-the-day > h2 {
+font-size: 38px;
+}
+
+.sawhchiar-of-the-day-image {
+max-width: 210px;
+margin: 15px;
+}
+
+.sawhchiar-of-the-day-info {
+margin: 15px;
+max-width: 380px;
+}
+
+.order-page {
+grid-template-columns: 2fr 1fr;
+gap: 40px;
+margin: 40px auto;
+padding: 0 30px;
+}
+
+.cart {
+padding: 25px;
+}
+
+.index h1 {
+font-size: 55px;
+margin-bottom: 35px;
+}
+
+.index {
+grid-template-columns: 1fr 1fr;
+gap: 40px;
+margin: 100px auto;
+padding: 0 30px;
+}
+
+.index-brand p {
+font-size: 42px;
+max-width: 320px;
+margin-bottom: 20px;
+}
+
+.index li a {
+max-width: 270px;
+margin-bottom: 12px;
+}
+
+.contact input,
+.contact textarea {
+max-width: 450px;
+padding: 12px;
+}
+
+.contact h3 {
+font-size: 35px;
+margin: 30px 0;
+}
+}
